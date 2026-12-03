@@ -7,13 +7,13 @@
     })
     return str
   }
-  export type Maybe<T> = T | null;
-export type InputMaybe<T> = Maybe<T>;
-export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: Maybe<T[SubKey]> };
-export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
-export type MakeEmpty<T extends { [key: string]: unknown }, K extends keyof T> = { [_ in K]?: never };
+  import type { TinaMarkdownContent } from 'tinacms/dist/rich-text';
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
+export type Maybe<T> = T | null;
+export type InputMaybe<T> = Maybe<T>;
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
   ID: { input: string; output: string; }
@@ -24,6 +24,8 @@ export type Scalars = {
   /** References another document, used as a foreign key */
   Reference: { input: any; output: any; }
   JSON: { input: any; output: any; }
+  /** A rich-text document, renderable by TinaMarkdown */
+  RichText: { input: TinaMarkdownContent; output: TinaMarkdownContent; }
 };
 
 export type SystemInfo = {
@@ -957,152 +959,295 @@ export type StronaMutation = {
   kontakt?: InputMaybe<StronaKontaktMutation>;
 };
 
-export type AktualnosciPartsFragment = { __typename: 'Aktualnosci', wpisy?: Array<{ __typename: 'AktualnosciWpisy', title: string, text: string, img?: string | null, data?: string | null, slug?: string | null, published?: boolean | null } | null> | null };
+export type StringFilter = {
+  startsWith?: string | null | undefined;
+  eq?: string | null | undefined;
+  exists?: boolean | null | undefined;
+  in?: Array<string | null | undefined> | null | undefined;
+};
 
-export type KalendarzPartsFragment = { __typename: 'Kalendarz', wydarzenia?: Array<{ __typename: 'KalendarzWydarzenia', title: string, date: string, dateText?: string | null, text?: string | null, published?: boolean | null } | null> | null };
+export type ImageFilter = {
+  startsWith?: string | null | undefined;
+  eq?: string | null | undefined;
+  exists?: boolean | null | undefined;
+  in?: Array<string | null | undefined> | null | undefined;
+};
 
-export type GaleriaPartsFragment = { __typename: 'Galeria', albumy?: Array<{ __typename: 'GaleriaAlbumy', title: string, year: string, photos?: Array<string | null> | null, published?: boolean | null } | null> | null };
+export type BooleanFilter = {
+  eq?: boolean | null | undefined;
+  exists?: boolean | null | undefined;
+};
 
-export type DokumentyPartsFragment = { __typename: 'Dokumenty', kategorie?: Array<{ __typename: 'DokumentyKategorie', id: string, label: string, icon?: string | null } | null> | null, dokumenty?: Array<{ __typename: 'DokumentyDokumenty', title: string, description?: string | null, file: string, downloadName?: string | null, kategoria: string, published?: boolean | null } | null> | null };
+export type AktualnosciWpisyFilter = {
+  title?: StringFilter | null | undefined;
+  text?: StringFilter | null | undefined;
+  img?: ImageFilter | null | undefined;
+  data?: StringFilter | null | undefined;
+  slug?: StringFilter | null | undefined;
+  published?: BooleanFilter | null | undefined;
+};
 
-export type ZarzadPartsFragment = { __typename: 'Zarzad', osoby?: Array<{ __typename: 'ZarzadOsoby', imieNazwisko: string, funkcja: string, zdjecie: string, opublikowane?: boolean | null } | null> | null };
+export type AktualnosciFilter = {
+  wpisy?: AktualnosciWpisyFilter | null | undefined;
+};
 
-export type DzialaniaPartsFragment = { __typename: 'Dzialania', pozycje?: Array<{ __typename: 'DzialaniaPozycje', tytul: string, opis: string, zdjecie: string, opublikowane?: boolean | null } | null> | null };
+export type KalendarzWydarzeniaFilter = {
+  title?: StringFilter | null | undefined;
+  date?: StringFilter | null | undefined;
+  dateText?: StringFilter | null | undefined;
+  text?: StringFilter | null | undefined;
+  published?: BooleanFilter | null | undefined;
+};
 
-export type StronaPartsFragment = { __typename: 'Strona', naglowek?: { __typename: 'StronaNaglowek', tytul: string, podtytul: string, zdjecie: string } | null, oNas?: { __typename: 'StronaONas', tytul: string, tresc: string, zdjecie: string, opisZdjecia: string, coRobimy?: Array<string | null> | null, czymSieZajmujemy?: Array<string | null> | null } | null, kontakt?: { __typename: 'StronaKontakt', adres: string, email: string, facebook: string, przewodniczacy?: { __typename: 'StronaKontaktPrzewodniczacy', imieNazwisko: string, telefon: string } | null, telefony?: Array<{ __typename: 'StronaKontaktTelefony', numer: string, opis: string, alarmowy?: boolean | null } | null> | null, linki?: Array<{ __typename: 'StronaKontaktLinki', nazwa: string, adres: string } | null> | null } | null };
+export type KalendarzFilter = {
+  wydarzenia?: KalendarzWydarzeniaFilter | null | undefined;
+};
+
+export type GaleriaAlbumyFilter = {
+  title?: StringFilter | null | undefined;
+  year?: StringFilter | null | undefined;
+  photos?: ImageFilter | null | undefined;
+  published?: BooleanFilter | null | undefined;
+};
+
+export type GaleriaFilter = {
+  albumy?: GaleriaAlbumyFilter | null | undefined;
+};
+
+export type DokumentyKategorieFilter = {
+  id?: StringFilter | null | undefined;
+  label?: StringFilter | null | undefined;
+  icon?: StringFilter | null | undefined;
+};
+
+export type DokumentyDokumentyFilter = {
+  title?: StringFilter | null | undefined;
+  description?: StringFilter | null | undefined;
+  file?: ImageFilter | null | undefined;
+  downloadName?: StringFilter | null | undefined;
+  kategoria?: StringFilter | null | undefined;
+  published?: BooleanFilter | null | undefined;
+};
+
+export type DokumentyFilter = {
+  kategorie?: DokumentyKategorieFilter | null | undefined;
+  dokumenty?: DokumentyDokumentyFilter | null | undefined;
+};
+
+export type ZarzadOsobyFilter = {
+  imieNazwisko?: StringFilter | null | undefined;
+  funkcja?: StringFilter | null | undefined;
+  zdjecie?: ImageFilter | null | undefined;
+  opublikowane?: BooleanFilter | null | undefined;
+};
+
+export type ZarzadFilter = {
+  osoby?: ZarzadOsobyFilter | null | undefined;
+};
+
+export type DzialaniaPozycjeFilter = {
+  tytul?: StringFilter | null | undefined;
+  opis?: StringFilter | null | undefined;
+  zdjecie?: ImageFilter | null | undefined;
+  opublikowane?: BooleanFilter | null | undefined;
+};
+
+export type DzialaniaFilter = {
+  pozycje?: DzialaniaPozycjeFilter | null | undefined;
+};
+
+export type StronaNaglowekFilter = {
+  tytul?: StringFilter | null | undefined;
+  podtytul?: StringFilter | null | undefined;
+  zdjecie?: ImageFilter | null | undefined;
+};
+
+export type StronaONasFilter = {
+  tytul?: StringFilter | null | undefined;
+  tresc?: StringFilter | null | undefined;
+  zdjecie?: ImageFilter | null | undefined;
+  opisZdjecia?: StringFilter | null | undefined;
+  coRobimy?: StringFilter | null | undefined;
+  czymSieZajmujemy?: StringFilter | null | undefined;
+};
+
+export type StronaKontaktPrzewodniczacyFilter = {
+  imieNazwisko?: StringFilter | null | undefined;
+  telefon?: StringFilter | null | undefined;
+};
+
+export type StronaKontaktTelefonyFilter = {
+  numer?: StringFilter | null | undefined;
+  opis?: StringFilter | null | undefined;
+  alarmowy?: BooleanFilter | null | undefined;
+};
+
+export type StronaKontaktLinkiFilter = {
+  nazwa?: StringFilter | null | undefined;
+  adres?: StringFilter | null | undefined;
+};
+
+export type StronaKontaktFilter = {
+  adres?: StringFilter | null | undefined;
+  email?: StringFilter | null | undefined;
+  facebook?: StringFilter | null | undefined;
+  przewodniczacy?: StronaKontaktPrzewodniczacyFilter | null | undefined;
+  telefony?: StronaKontaktTelefonyFilter | null | undefined;
+  linki?: StronaKontaktLinkiFilter | null | undefined;
+};
+
+export type StronaFilter = {
+  naglowek?: StronaNaglowekFilter | null | undefined;
+  oNas?: StronaONasFilter | null | undefined;
+  kontakt?: StronaKontaktFilter | null | undefined;
+};
+
+export type AktualnosciPartsFragment = { __typename: 'Aktualnosci', wpisy: Array<{ __typename: 'AktualnosciWpisy', title: string, text: string, img: string | null, data: string | null, slug: string | null, published: boolean | null } | null> | null };
+
+export type KalendarzPartsFragment = { __typename: 'Kalendarz', wydarzenia: Array<{ __typename: 'KalendarzWydarzenia', title: string, date: string, dateText: string | null, text: string | null, published: boolean | null } | null> | null };
+
+export type GaleriaPartsFragment = { __typename: 'Galeria', albumy: Array<{ __typename: 'GaleriaAlbumy', title: string, year: string, photos: Array<string | null> | null, published: boolean | null } | null> | null };
+
+export type DokumentyPartsFragment = { __typename: 'Dokumenty', kategorie: Array<{ __typename: 'DokumentyKategorie', id: string, label: string, icon: string | null } | null> | null, dokumenty: Array<{ __typename: 'DokumentyDokumenty', title: string, description: string | null, file: string, downloadName: string | null, kategoria: string, published: boolean | null } | null> | null };
+
+export type ZarzadPartsFragment = { __typename: 'Zarzad', osoby: Array<{ __typename: 'ZarzadOsoby', imieNazwisko: string, funkcja: string, zdjecie: string, opublikowane: boolean | null } | null> | null };
+
+export type DzialaniaPartsFragment = { __typename: 'Dzialania', pozycje: Array<{ __typename: 'DzialaniaPozycje', tytul: string, opis: string, zdjecie: string, opublikowane: boolean | null } | null> | null };
+
+export type StronaPartsFragment = { __typename: 'Strona', naglowek: { __typename: 'StronaNaglowek', tytul: string, podtytul: string, zdjecie: string } | null, oNas: { __typename: 'StronaONas', tytul: string, tresc: string, zdjecie: string, opisZdjecia: string, coRobimy: Array<string | null> | null, czymSieZajmujemy: Array<string | null> | null } | null, kontakt: { __typename: 'StronaKontakt', adres: string, email: string, facebook: string, przewodniczacy: { __typename: 'StronaKontaktPrzewodniczacy', imieNazwisko: string, telefon: string } | null, telefony: Array<{ __typename: 'StronaKontaktTelefony', numer: string, opis: string, alarmowy: boolean | null } | null> | null, linki: Array<{ __typename: 'StronaKontaktLinki', nazwa: string, adres: string } | null> | null } | null };
 
 export type AktualnosciQueryVariables = Exact<{
-  relativePath: Scalars['String']['input'];
+  relativePath: string;
 }>;
 
 
-export type AktualnosciQuery = { __typename?: 'Query', aktualnosci: { __typename: 'Aktualnosci', id: string, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, wpisy?: Array<{ __typename: 'AktualnosciWpisy', title: string, text: string, img?: string | null, data?: string | null, slug?: string | null, published?: boolean | null } | null> | null } };
+export type AktualnosciQuery = { aktualnosci: { __typename: 'Aktualnosci', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, wpisy: Array<{ __typename: 'AktualnosciWpisy', title: string, text: string, img: string | null, data: string | null, slug: string | null, published: boolean | null } | null> | null } };
 
 export type AktualnosciConnectionQueryVariables = Exact<{
-  before?: InputMaybe<Scalars['String']['input']>;
-  after?: InputMaybe<Scalars['String']['input']>;
-  first?: InputMaybe<Scalars['Float']['input']>;
-  last?: InputMaybe<Scalars['Float']['input']>;
-  sort?: InputMaybe<Scalars['String']['input']>;
-  filter?: InputMaybe<AktualnosciFilter>;
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: AktualnosciFilter | null | undefined;
 }>;
 
 
-export type AktualnosciConnectionQuery = { __typename?: 'Query', aktualnosciConnection: { __typename?: 'AktualnosciConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'AktualnosciConnectionEdges', cursor: string, node?: { __typename: 'Aktualnosci', id: string, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, wpisy?: Array<{ __typename: 'AktualnosciWpisy', title: string, text: string, img?: string | null, data?: string | null, slug?: string | null, published?: boolean | null } | null> | null } | null } | null> | null } };
+export type AktualnosciConnectionQuery = { aktualnosciConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Aktualnosci', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, wpisy: Array<{ __typename: 'AktualnosciWpisy', title: string, text: string, img: string | null, data: string | null, slug: string | null, published: boolean | null } | null> | null } | null } | null> | null } };
 
 export type KalendarzQueryVariables = Exact<{
-  relativePath: Scalars['String']['input'];
+  relativePath: string;
 }>;
 
 
-export type KalendarzQuery = { __typename?: 'Query', kalendarz: { __typename: 'Kalendarz', id: string, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, wydarzenia?: Array<{ __typename: 'KalendarzWydarzenia', title: string, date: string, dateText?: string | null, text?: string | null, published?: boolean | null } | null> | null } };
+export type KalendarzQuery = { kalendarz: { __typename: 'Kalendarz', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, wydarzenia: Array<{ __typename: 'KalendarzWydarzenia', title: string, date: string, dateText: string | null, text: string | null, published: boolean | null } | null> | null } };
 
 export type KalendarzConnectionQueryVariables = Exact<{
-  before?: InputMaybe<Scalars['String']['input']>;
-  after?: InputMaybe<Scalars['String']['input']>;
-  first?: InputMaybe<Scalars['Float']['input']>;
-  last?: InputMaybe<Scalars['Float']['input']>;
-  sort?: InputMaybe<Scalars['String']['input']>;
-  filter?: InputMaybe<KalendarzFilter>;
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: KalendarzFilter | null | undefined;
 }>;
 
 
-export type KalendarzConnectionQuery = { __typename?: 'Query', kalendarzConnection: { __typename?: 'KalendarzConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'KalendarzConnectionEdges', cursor: string, node?: { __typename: 'Kalendarz', id: string, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, wydarzenia?: Array<{ __typename: 'KalendarzWydarzenia', title: string, date: string, dateText?: string | null, text?: string | null, published?: boolean | null } | null> | null } | null } | null> | null } };
+export type KalendarzConnectionQuery = { kalendarzConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Kalendarz', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, wydarzenia: Array<{ __typename: 'KalendarzWydarzenia', title: string, date: string, dateText: string | null, text: string | null, published: boolean | null } | null> | null } | null } | null> | null } };
 
 export type GaleriaQueryVariables = Exact<{
-  relativePath: Scalars['String']['input'];
+  relativePath: string;
 }>;
 
 
-export type GaleriaQuery = { __typename?: 'Query', galeria: { __typename: 'Galeria', id: string, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, albumy?: Array<{ __typename: 'GaleriaAlbumy', title: string, year: string, photos?: Array<string | null> | null, published?: boolean | null } | null> | null } };
+export type GaleriaQuery = { galeria: { __typename: 'Galeria', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, albumy: Array<{ __typename: 'GaleriaAlbumy', title: string, year: string, photos: Array<string | null> | null, published: boolean | null } | null> | null } };
 
 export type GaleriaConnectionQueryVariables = Exact<{
-  before?: InputMaybe<Scalars['String']['input']>;
-  after?: InputMaybe<Scalars['String']['input']>;
-  first?: InputMaybe<Scalars['Float']['input']>;
-  last?: InputMaybe<Scalars['Float']['input']>;
-  sort?: InputMaybe<Scalars['String']['input']>;
-  filter?: InputMaybe<GaleriaFilter>;
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: GaleriaFilter | null | undefined;
 }>;
 
 
-export type GaleriaConnectionQuery = { __typename?: 'Query', galeriaConnection: { __typename?: 'GaleriaConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'GaleriaConnectionEdges', cursor: string, node?: { __typename: 'Galeria', id: string, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, albumy?: Array<{ __typename: 'GaleriaAlbumy', title: string, year: string, photos?: Array<string | null> | null, published?: boolean | null } | null> | null } | null } | null> | null } };
+export type GaleriaConnectionQuery = { galeriaConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Galeria', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, albumy: Array<{ __typename: 'GaleriaAlbumy', title: string, year: string, photos: Array<string | null> | null, published: boolean | null } | null> | null } | null } | null> | null } };
 
 export type DokumentyQueryVariables = Exact<{
-  relativePath: Scalars['String']['input'];
+  relativePath: string;
 }>;
 
 
-export type DokumentyQuery = { __typename?: 'Query', dokumenty: { __typename: 'Dokumenty', id: string, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, kategorie?: Array<{ __typename: 'DokumentyKategorie', id: string, label: string, icon?: string | null } | null> | null, dokumenty?: Array<{ __typename: 'DokumentyDokumenty', title: string, description?: string | null, file: string, downloadName?: string | null, kategoria: string, published?: boolean | null } | null> | null } };
+export type DokumentyQuery = { dokumenty: { __typename: 'Dokumenty', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, kategorie: Array<{ __typename: 'DokumentyKategorie', id: string, label: string, icon: string | null } | null> | null, dokumenty: Array<{ __typename: 'DokumentyDokumenty', title: string, description: string | null, file: string, downloadName: string | null, kategoria: string, published: boolean | null } | null> | null } };
 
 export type DokumentyConnectionQueryVariables = Exact<{
-  before?: InputMaybe<Scalars['String']['input']>;
-  after?: InputMaybe<Scalars['String']['input']>;
-  first?: InputMaybe<Scalars['Float']['input']>;
-  last?: InputMaybe<Scalars['Float']['input']>;
-  sort?: InputMaybe<Scalars['String']['input']>;
-  filter?: InputMaybe<DokumentyFilter>;
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: DokumentyFilter | null | undefined;
 }>;
 
 
-export type DokumentyConnectionQuery = { __typename?: 'Query', dokumentyConnection: { __typename?: 'DokumentyConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'DokumentyConnectionEdges', cursor: string, node?: { __typename: 'Dokumenty', id: string, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, kategorie?: Array<{ __typename: 'DokumentyKategorie', id: string, label: string, icon?: string | null } | null> | null, dokumenty?: Array<{ __typename: 'DokumentyDokumenty', title: string, description?: string | null, file: string, downloadName?: string | null, kategoria: string, published?: boolean | null } | null> | null } | null } | null> | null } };
+export type DokumentyConnectionQuery = { dokumentyConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Dokumenty', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, kategorie: Array<{ __typename: 'DokumentyKategorie', id: string, label: string, icon: string | null } | null> | null, dokumenty: Array<{ __typename: 'DokumentyDokumenty', title: string, description: string | null, file: string, downloadName: string | null, kategoria: string, published: boolean | null } | null> | null } | null } | null> | null } };
 
 export type ZarzadQueryVariables = Exact<{
-  relativePath: Scalars['String']['input'];
+  relativePath: string;
 }>;
 
 
-export type ZarzadQuery = { __typename?: 'Query', zarzad: { __typename: 'Zarzad', id: string, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, osoby?: Array<{ __typename: 'ZarzadOsoby', imieNazwisko: string, funkcja: string, zdjecie: string, opublikowane?: boolean | null } | null> | null } };
+export type ZarzadQuery = { zarzad: { __typename: 'Zarzad', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, osoby: Array<{ __typename: 'ZarzadOsoby', imieNazwisko: string, funkcja: string, zdjecie: string, opublikowane: boolean | null } | null> | null } };
 
 export type ZarzadConnectionQueryVariables = Exact<{
-  before?: InputMaybe<Scalars['String']['input']>;
-  after?: InputMaybe<Scalars['String']['input']>;
-  first?: InputMaybe<Scalars['Float']['input']>;
-  last?: InputMaybe<Scalars['Float']['input']>;
-  sort?: InputMaybe<Scalars['String']['input']>;
-  filter?: InputMaybe<ZarzadFilter>;
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: ZarzadFilter | null | undefined;
 }>;
 
 
-export type ZarzadConnectionQuery = { __typename?: 'Query', zarzadConnection: { __typename?: 'ZarzadConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'ZarzadConnectionEdges', cursor: string, node?: { __typename: 'Zarzad', id: string, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, osoby?: Array<{ __typename: 'ZarzadOsoby', imieNazwisko: string, funkcja: string, zdjecie: string, opublikowane?: boolean | null } | null> | null } | null } | null> | null } };
+export type ZarzadConnectionQuery = { zarzadConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Zarzad', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, osoby: Array<{ __typename: 'ZarzadOsoby', imieNazwisko: string, funkcja: string, zdjecie: string, opublikowane: boolean | null } | null> | null } | null } | null> | null } };
 
 export type DzialaniaQueryVariables = Exact<{
-  relativePath: Scalars['String']['input'];
+  relativePath: string;
 }>;
 
 
-export type DzialaniaQuery = { __typename?: 'Query', dzialania: { __typename: 'Dzialania', id: string, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, pozycje?: Array<{ __typename: 'DzialaniaPozycje', tytul: string, opis: string, zdjecie: string, opublikowane?: boolean | null } | null> | null } };
+export type DzialaniaQuery = { dzialania: { __typename: 'Dzialania', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, pozycje: Array<{ __typename: 'DzialaniaPozycje', tytul: string, opis: string, zdjecie: string, opublikowane: boolean | null } | null> | null } };
 
 export type DzialaniaConnectionQueryVariables = Exact<{
-  before?: InputMaybe<Scalars['String']['input']>;
-  after?: InputMaybe<Scalars['String']['input']>;
-  first?: InputMaybe<Scalars['Float']['input']>;
-  last?: InputMaybe<Scalars['Float']['input']>;
-  sort?: InputMaybe<Scalars['String']['input']>;
-  filter?: InputMaybe<DzialaniaFilter>;
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: DzialaniaFilter | null | undefined;
 }>;
 
 
-export type DzialaniaConnectionQuery = { __typename?: 'Query', dzialaniaConnection: { __typename?: 'DzialaniaConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'DzialaniaConnectionEdges', cursor: string, node?: { __typename: 'Dzialania', id: string, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, pozycje?: Array<{ __typename: 'DzialaniaPozycje', tytul: string, opis: string, zdjecie: string, opublikowane?: boolean | null } | null> | null } | null } | null> | null } };
+export type DzialaniaConnectionQuery = { dzialaniaConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Dzialania', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, pozycje: Array<{ __typename: 'DzialaniaPozycje', tytul: string, opis: string, zdjecie: string, opublikowane: boolean | null } | null> | null } | null } | null> | null } };
 
 export type StronaQueryVariables = Exact<{
-  relativePath: Scalars['String']['input'];
+  relativePath: string;
 }>;
 
 
-export type StronaQuery = { __typename?: 'Query', strona: { __typename: 'Strona', id: string, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, naglowek?: { __typename: 'StronaNaglowek', tytul: string, podtytul: string, zdjecie: string } | null, oNas?: { __typename: 'StronaONas', tytul: string, tresc: string, zdjecie: string, opisZdjecia: string, coRobimy?: Array<string | null> | null, czymSieZajmujemy?: Array<string | null> | null } | null, kontakt?: { __typename: 'StronaKontakt', adres: string, email: string, facebook: string, przewodniczacy?: { __typename: 'StronaKontaktPrzewodniczacy', imieNazwisko: string, telefon: string } | null, telefony?: Array<{ __typename: 'StronaKontaktTelefony', numer: string, opis: string, alarmowy?: boolean | null } | null> | null, linki?: Array<{ __typename: 'StronaKontaktLinki', nazwa: string, adres: string } | null> | null } | null } };
+export type StronaQuery = { strona: { __typename: 'Strona', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, naglowek: { __typename: 'StronaNaglowek', tytul: string, podtytul: string, zdjecie: string } | null, oNas: { __typename: 'StronaONas', tytul: string, tresc: string, zdjecie: string, opisZdjecia: string, coRobimy: Array<string | null> | null, czymSieZajmujemy: Array<string | null> | null } | null, kontakt: { __typename: 'StronaKontakt', adres: string, email: string, facebook: string, przewodniczacy: { __typename: 'StronaKontaktPrzewodniczacy', imieNazwisko: string, telefon: string } | null, telefony: Array<{ __typename: 'StronaKontaktTelefony', numer: string, opis: string, alarmowy: boolean | null } | null> | null, linki: Array<{ __typename: 'StronaKontaktLinki', nazwa: string, adres: string } | null> | null } | null } };
 
 export type StronaConnectionQueryVariables = Exact<{
-  before?: InputMaybe<Scalars['String']['input']>;
-  after?: InputMaybe<Scalars['String']['input']>;
-  first?: InputMaybe<Scalars['Float']['input']>;
-  last?: InputMaybe<Scalars['Float']['input']>;
-  sort?: InputMaybe<Scalars['String']['input']>;
-  filter?: InputMaybe<StronaFilter>;
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: StronaFilter | null | undefined;
 }>;
 
 
-export type StronaConnectionQuery = { __typename?: 'Query', stronaConnection: { __typename?: 'StronaConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'StronaConnectionEdges', cursor: string, node?: { __typename: 'Strona', id: string, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, naglowek?: { __typename: 'StronaNaglowek', tytul: string, podtytul: string, zdjecie: string } | null, oNas?: { __typename: 'StronaONas', tytul: string, tresc: string, zdjecie: string, opisZdjecia: string, coRobimy?: Array<string | null> | null, czymSieZajmujemy?: Array<string | null> | null } | null, kontakt?: { __typename: 'StronaKontakt', adres: string, email: string, facebook: string, przewodniczacy?: { __typename: 'StronaKontaktPrzewodniczacy', imieNazwisko: string, telefon: string } | null, telefony?: Array<{ __typename: 'StronaKontaktTelefony', numer: string, opis: string, alarmowy?: boolean | null } | null> | null, linki?: Array<{ __typename: 'StronaKontaktLinki', nazwa: string, adres: string } | null> | null } | null } | null } | null> | null } };
+export type StronaConnectionQuery = { stronaConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Strona', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, naglowek: { __typename: 'StronaNaglowek', tytul: string, podtytul: string, zdjecie: string } | null, oNas: { __typename: 'StronaONas', tytul: string, tresc: string, zdjecie: string, opisZdjecia: string, coRobimy: Array<string | null> | null, czymSieZajmujemy: Array<string | null> | null } | null, kontakt: { __typename: 'StronaKontakt', adres: string, email: string, facebook: string, przewodniczacy: { __typename: 'StronaKontaktPrzewodniczacy', imieNazwisko: string, telefon: string } | null, telefony: Array<{ __typename: 'StronaKontaktTelefony', numer: string, opis: string, alarmowy: boolean | null } | null> | null, linki: Array<{ __typename: 'StronaKontaktLinki', nazwa: string, adres: string } | null> | null } | null } | null } | null> | null } };
 
 export const AktualnosciPartsFragmentDoc = gql`
     fragment AktualnosciParts on Aktualnosci {
@@ -1720,7 +1865,7 @@ export const ExperimentalGetTinaClient = () =>
   getSdk(
     generateRequester(
       createClient({
-        url: "http://localhost:4001/graphql",
+        url: "https://content.tinajs.io/4.1/content/58c8e337-68ae-496e-8906-02342256e45e/github/main",
         queries,
       })
     )
@@ -1732,5 +1877,7 @@ export const queries = (
   const requester = generateRequester(client)
   return getSdk(requester)
 }
+
+export type { Exact };
 
   
