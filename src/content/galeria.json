@@ -396,6 +396,19 @@
         "/images/otwarcie-dolinki.jpg"
       ],
       "published": true
+    },
+    {
+      "title": "Sadzimy nowe drzewa i pamiętamy o wywieszaniu flag 3 maja oraz 11 listopada",
+      "year": "2021",
+      "photos": [
+        "/images/IMG_20210412_144140341_HDR.jpg",
+        "/images/IMG_20210412_144239046_HDR.jpg",
+        "/images/IMG_20210412_144424645_HDR.jpg",
+        "/images/IMG_20210412_144844776_HDR.jpg",
+        "/images/IMG_20210430_194603193_HDR.jpg",
+        "/images/IMG_20210430_200712125.jpg"
+      ],
+      "published": true
     }
   ]
 }
