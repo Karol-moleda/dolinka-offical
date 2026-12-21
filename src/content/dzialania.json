@@ -1,6 +1,12 @@
 {
   "pozycje": [
     {
+      "tytul": "Potańcówki",
+      "opis": "Potańcówki na Osiedlu Młodych w Olkuszu łączą pokolenia i tworzą przestrzeń do wspólnej zabawy. To wydarzenia lokalne, które wzmacniają więzi sąsiedzkie i pokazują, że Dolinka Olkusz żyje kulturą, muzyką i aktywnością mieszkańców.",
+      "zdjecie": "/images/tance.jpg",
+      "opublikowane": true
+    },
+    {
       "tytul": "Festyn rodzinny",
       "opis": "Organizujemy rodzinny festyn w Dolince w Olkuszu, który integruje mieszkańców Osiedla Młodych i okolic. Przygotowujemy atrakcje dla dzieci i dorosłych, konkursy, animacje oraz wspólną zabawę, dzięki którym Dolinka Olkusz jest kojarzona z aktywną lokalną społecznością i wartościowymi wydarzeniami dla rodzin.",
       "zdjecie": "/images/Festyn.jpg",
@@ -16,12 +22,6 @@
       "tytul": "Turnieje sportowe",
       "opis": "Turnieje sportowe organizowane przez Zarząd Osiedla Młodych w Olkuszu zachęcają mieszkańców do aktywności i integracji. Rozgrywki na Dolince budują wspólnotę, promują zdrowy styl życia i przyciągają osoby szukające sportowych wydarzeń w Olkuszu.",
       "zdjecie": "/images/kosz.jpg",
-      "opublikowane": true
-    },
-    {
-      "tytul": "Potańcówki",
-      "opis": "Potańcówki na Osiedlu Młodych w Olkuszu łączą pokolenia i tworzą przestrzeń do wspólnej zabawy. To wydarzenia lokalne, które wzmacniają więzi sąsiedzkie i pokazują, że Dolinka Olkusz żyje kulturą, muzyką i aktywnością mieszkańców.",
-      "zdjecie": "/images/tance.jpg",
       "opublikowane": true
     },
     {
